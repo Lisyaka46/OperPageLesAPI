@@ -1,7 +1,5 @@
-﻿using IEL.UserElementsControl;
-using IEL.UserElementsControl.Base;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
+using IEL.UserElementsControl;
 using OPLAPI.OIEL.CORE.Interfaces.Browser;
 using System.Windows;
 using System.Windows.Controls;
@@ -80,11 +78,11 @@ namespace OPLAPI.OIEL.CORE.Browser
         /// <summary>
         /// Данные менеджера анимаций
         /// </summary>
-        private OPLAnimationManager? SourceManagerAnimation;
+        private AnimationManager? SourceManagerAnimation;
         /// <summary>
         /// Объект менеджера анимаций настроек OPL
         /// </summary>
-        public virtual OPLAnimationManager? ManagerAnimation
+        public virtual AnimationManager? ManagerAnimation
         {
             get => SourceManagerAnimation;
             set

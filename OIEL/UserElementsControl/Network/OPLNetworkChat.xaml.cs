@@ -1,5 +1,4 @@
-﻿using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows;
 using System.Windows.Media;
@@ -57,11 +56,11 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
             get => (ImageSource?)GetValue(IconProperty);
             set
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, OpacityProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, OpacityProperty,
                     value == null ? 0d : 1d, TimeSpan.FromMilliseconds(400d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, MarginProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, MarginProperty,
                     value == null ? new Thickness(0d) : new(1d, 0d, 4d, 0d), TimeSpan.FromMilliseconds(400d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, OpacityProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageIconMessage, OpacityProperty,
                     value == null ? 0d : TextBlockEndMessage.ActualHeight, TimeSpan.FromMilliseconds(400d));
                 SetValue(IconProperty, value);
             }

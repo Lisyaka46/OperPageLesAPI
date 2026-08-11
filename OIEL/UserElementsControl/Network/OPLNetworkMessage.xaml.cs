@@ -1,4 +1,4 @@
-﻿using OPLAPI.CORE.Animation;
+﻿using IEL.CORE.Animation;
 using OPLAPI.OIEL.CORE.Network;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows;
@@ -124,9 +124,9 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
                         Element.MathSizeFile(NetworkInfo.FilesInfo[i].LengthFileData);
                     }
                     StackPanelClip.Children.Add(Element);
-                    OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, Element, OpacityProperty,
+                    AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, Element, OpacityProperty,
                         0d, 1d, TimeSpan.FromMilliseconds(500d));
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Element, MarginProperty,
+                    AnimationManager.AnimateTakingZeroTo(ManagerAnimation, Element, MarginProperty,
                         new Thickness(3), TimeSpan.FromMilliseconds(500d));
                 }
             }

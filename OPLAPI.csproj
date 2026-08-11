@@ -59,9 +59,6 @@
     <Compile Update="OIEL\UserElementsControl\OPLBrowserPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="OIEL\UserElementsControl\OPLCheckBox.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="OIEL\UserElementsControl\OPLCommandViewer.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -71,9 +68,10 @@
     <Compile Update="OIEL\UserElementsControl\OPLVisualElementIM.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="OIEL\UserElementsControl\OPLVisualLoading.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="CORE\Interfaces\" />
   </ItemGroup>
 
 </Project>

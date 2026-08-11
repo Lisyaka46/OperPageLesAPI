@@ -1,12 +1,7 @@
-﻿using IEL.CORE.Classes;
-using IEL.UserElementsControl.Base;
-using Newtonsoft.Json.Linq;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Drawing;
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -19,7 +14,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
     /// <summary>
     /// Объект отображающий вложенный объект
     /// </summary>
-    public partial class OPLVisualNetworkClipFile : NetworkClipElementBase, IOPLAnimate
+    public partial class OPLVisualNetworkClipFile : NetworkClipElementBase
     {
         #region Properties
 
@@ -133,7 +128,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
             {
                 RadialGradientLoading.BeginAnimation(RadialGradientBrush.OpacityProperty, null);
                 RadialGradientLoading.Opacity = 0d;
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeThicknessProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeThicknessProperty,
                     4d, TimeSpan.FromSeconds(1d));
                 StrokeDashLength = 28d;
                 DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
@@ -142,7 +137,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
                 animation.Duration = TimeSpan.FromSeconds(2d);
                 animation.BeginTime = TimeSpan.FromSeconds(0.8d);
                 RadialGradientLoading.BeginAnimation(RadialGradientBrush.OpacityProperty, animation);
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RadialGradientLoading, RadialGradientBrush.CenterProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RadialGradientLoading, RadialGradientBrush.CenterProperty,
                     new System.Windows.Point(0.35d, 0.5d), TimeSpan.FromMilliseconds(1500d));
                 DoubleAnimation animationAngle = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
                 animationAngle.EasingFunction = new SineEase()
@@ -186,12 +181,12 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
             if (!IsManipulate)
                 throw new Exception("Невозможно взаимодействовать с объектом, предварительно не включив режим взаимодействия!");
             Value = Math.Clamp(Value, 0d, 1d);
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty,
+            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty,
                         StrokeDashLength - (Value * StrokeDashLength), TimeSpan.FromMilliseconds(200d));
             if (IsProgressTextVizualizate && Value > 0.7d)
             {
                 if (TextBlockProgress.Opacity == 0d)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockProgress, OpacityProperty,
+                    AnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockProgress, OpacityProperty,
                         1d, TimeSpan.FromSeconds(2d));
                 CurrentProgress.Text = $"{Math.Round(Value * 100, 2)}";
             }
@@ -210,15 +205,15 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
             {
                 RectangleLoading.BeginAnimation(System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty, null);
                 BeginAnimation(StrokeDashLengthProperty, null);
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RadialGradientLoading, RadialGradientBrush.CenterProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RadialGradientLoading, RadialGradientBrush.CenterProperty,
                     new System.Windows.Point(0.5d, 0.5d), TimeSpan.FromSeconds(2d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RotateGradientLoading, RotateTransform.AngleProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RotateGradientLoading, RotateTransform.AngleProperty,
                     0d, TimeSpan.FromSeconds(2d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeThicknessProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleLoading, System.Windows.Shapes.Rectangle.StrokeThicknessProperty,
                     0d, TimeSpan.FromSeconds(2d));
                 if (IsProgressTextVizualizate)
                 {
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockProgress, OpacityProperty,
+                    AnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockProgress, OpacityProperty,
                         0d, TimeSpan.FromSeconds(2d));
                 }
                 StrokeDashLength = 448d;
@@ -247,7 +242,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
                 IconLoadingFile.Source =
                     FileIcon != null ? Imaging.CreateBitmapSourceFromHBitmap(FileIcon.ToBitmap().GetHbitmap(),
                     IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions()) : DefaultIconFile;
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, IconLoadingFile, OpacityProperty,
+                AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, IconLoadingFile, OpacityProperty,
                     0d, 1d, TimeSpan.FromMilliseconds(400d));
             });
         }

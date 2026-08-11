@@ -1,9 +1,9 @@
-﻿using IEL.UserElementsControl;
+﻿using IEL.CORE.Animation;
+using IEL.Interfaces;
+using IEL.UserElementsControl;
 using IEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,7 +12,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
     /// <summary>
     /// Объект отображающий вложенный объект
     /// </summary>
-    public class NetworkClipElementBase : IELContainerBase, IOPLAnimate
+    public class NetworkClipElementBase : IELContainerBase
     {
         #region UIElements
         /// <summary>
@@ -149,7 +149,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
                 new(true,
                     (sender, e) =>
                     {
-                        OPLAnimationManager.AnimateTakingZeroTo(((IOPLAnimate)sender).ManagerAnimation, ((NetworkClipElementBase)sender).ButtonUnClip, WidthProperty,
+                        AnimationManager.AnimateTakingZeroTo(((IIELAnimate)sender).ManagerAnimation, ((NetworkClipElementBase)sender).ButtonUnClip, WidthProperty,
                             (bool)e.NewValue ? 35d : 0d, TimeSpan.FromMilliseconds(500d));
                     }));
 
@@ -172,11 +172,6 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// Состояние активности взаимодействия с файлом
         /// </summary>
         public bool IsManipulate { get; protected set; } = false;
-
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         /// <summary>
         /// Событие открепления элемента

@@ -1,11 +1,9 @@
-﻿using IEL.UserElementsControl;
-using OPLAPI.CORE.Animation;
+﻿using IEL.CORE.Animation;
+using IEL.Interfaces;
+using IEL.UserElementsControl;
 using OPLAPI.CORE.Browser;
-using OPLAPI.CORE.Interfaces;
 using OPLAPI.OIEL.CORE.Browser;
 using OPLAPI.OIEL.CORE.Browser.Base;
-using System.Collections.ObjectModel;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -18,13 +16,13 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Объект реализующий отображение PageBrowser
     /// </summary>
-    public partial class OPLBrowserPage : UserControl, IOPLAnimate
+    public partial class OPLBrowserPage : UserControl, IIELAnimate
     {
-        private OPLAnimationManager? _ManagerAnimation;
+        private AnimationManager? _ManagerAnimation;
         /// <summary>
         /// Объект менеджера анимационных настроек OPL
         /// </summary>
-        public OPLAnimationManager? ManagerAnimation
+        public AnimationManager? ManagerAnimation
         {
             get => _ManagerAnimation;
             set
@@ -459,9 +457,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             StackPanelInlays.Children.Add(InlayData.Visual);
             InlayData.Visual.UpdateLayout();
 
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, InlayData.Visual, WidthProperty,
+            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, InlayData.Visual, WidthProperty,
                 0d, InlayData.Visual.ActualWidth, TimeSpan.FromMilliseconds(350d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, InlayData.Visual, OpacityProperty,
+            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, InlayData.Visual, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(400d));
             return InlayData;
         }
@@ -478,9 +476,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             Inlay SourceInlay = Inlays[Index];
             if (ManagerAnimation != null)
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, MarginProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, MarginProperty,
                     new Thickness(0), TimeSpan.FromMilliseconds(350d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, OpacityProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(350d));
                 DoubleAnimation animationDouble = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
                 animationDouble.Duration = TimeSpan.FromMilliseconds(400d);

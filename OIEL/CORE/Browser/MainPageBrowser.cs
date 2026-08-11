@@ -1,5 +1,4 @@
-﻿using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser.Base;
 using OPLAPI.OIEL.CORE.Interfaces.Browser;
 using OPLAPI.OIEL.UserElementsControl;
@@ -103,7 +102,7 @@ namespace OPLAPI.OIEL.CORE.Browser
             VisualAppPage.ManagerAnimation = ManagerAnimation;
             VisualAppPage.Width = ConstSizeIconsAppPages.Width;
             VisualAppPage.Height = ConstSizeIconsAppPages.Height;
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, VisualAppPage, OpacityProperty,
+            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, VisualAppPage, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(500d));
             MainPanelAllApplicationPages.Children.Add(VisualAppPage);
         }

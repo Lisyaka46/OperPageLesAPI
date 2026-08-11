@@ -1,19 +1,13 @@
 ﻿using IEL.UserElementsControl.Base;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 
 namespace OPLAPI.OIEL.UserElementsControl.Base
 {
     /// <summary>
     /// Базовый класс реализации отображения элемента из интернета
     /// </summary>
-    public class OPLNetworkElementViewerBase : IELContainerBase, IOPLAnimate
+    public class OPLNetworkElementViewerBase : IELContainerBase
     {
         /// <summary>
         /// Главный контейнер элемента
@@ -169,11 +163,6 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         //#endregion
 
         #endregion
-
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         public OPLNetworkElementViewerBase()
         {

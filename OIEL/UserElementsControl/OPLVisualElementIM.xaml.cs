@@ -1,10 +1,8 @@
-﻿using IEL.UserElementsControl.Base;
-using LibraryIEL.CORE.Themes;
+﻿using IEL.CORE.Animation;
+using IEL.Interfaces;
+using IEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -31,7 +29,7 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Логика взаимодействия для OPLVisualElementIM.xaml
     /// </summary>
-    public partial class OPLVisualElementIM : UserControl, IOPLAnimate
+    public partial class OPLVisualElementIM : UserControl, IIELAnimate
     {
         #region Properties
 
@@ -257,11 +255,11 @@ namespace OPLAPI.OIEL.UserElementsControl
 
         #endregion
 
-        private OPLAnimationManager? SourceManagerAnimation;
+        private AnimationManager? SourceManagerAnimation;
         /// <summary>
         /// Объект менеджера анимационных настроек OPL
         /// </summary>
-        public OPLAnimationManager? ManagerAnimation
+        public AnimationManager? ManagerAnimation
         {
             get => SourceManagerAnimation;
             set
@@ -317,9 +315,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             ButtonApplication.MouseEnter += (sender, e) =>
             {
                 ViewBoxName.Height = double.NaN;
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation,
                     ViewBoxName, OpacityProperty, 1d, TimeSpan.FromMilliseconds(450d));
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ViewBoxName, MarginProperty,
+                AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ViewBoxName, MarginProperty,
                     VisualOrientationName == OrientationName.Down ?
                     new Thickness(0d, 0d, 0d, -BorderName.ActualHeight + 3d) : new(0d, -BorderName.ActualHeight + 3d, 0, 0),
                     VisualOrientationName == OrientationName.Down ?
@@ -328,9 +326,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             };
             ButtonApplication.MouseLeave += (seder, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, OpacityProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(450d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, MarginProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, MarginProperty,
                     VisualOrientationName == OrientationName.Down ?
                     new Thickness(0d, 0d, 0d, -BorderName.ActualHeight + 3d) : new(0d, -BorderName.ActualHeight + 3d, 0, 0),
                     TimeSpan.FromMilliseconds(450d));

@@ -1,11 +1,11 @@
-﻿using OPLAPI.CORE.Interfaces;
+﻿using IEL.Interfaces;
 
 namespace OPLAPI.OIEL.CORE.Interfaces.Browser
 {
     /// <summary>
     /// Интерфейс элемента браузера страниц
     /// </summary>
-    public interface IPageBrowser : IDisposable, IOPLElementBaseContent, IOPLAnimate
+    public interface IPageBrowser : IDisposable, IOPLElementBaseContent, IIELAnimate
     {
         /// <summary>
         /// Делегат обычного события реализуемое браузером

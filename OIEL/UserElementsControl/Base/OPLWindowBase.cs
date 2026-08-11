@@ -1,6 +1,6 @@
-﻿using IEL.UserElementsControl;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
+using IEL.Interfaces;
+using IEL.UserElementsControl;
 using OPLAPI.OIEL.CORE.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +14,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
     /// <summary>
     /// Базовый класс реализации окна
     /// </summary>
-    public partial class OPLWindowBase : Window, IOPLAnimate, IOPLElementBaseContent, IDisposable
+    public partial class OPLWindowBase : Window, IIELAnimate, IOPLElementBaseContent, IDisposable
     {
         #region UIElements
         /// <summary>
@@ -252,11 +252,11 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public IELPanelAction? SourcePanelAction { get; }
 
-        private OPLAnimationManager? SourceManagerAnimation;
+        private AnimationManager? SourceManagerAnimation;
         /// <summary>
         /// Объект менеджера анимаций настроек OPL
         /// </summary>
-        public virtual OPLAnimationManager? ManagerAnimation
+        public virtual AnimationManager? ManagerAnimation
         {
             get => SourceManagerAnimation;
             set
@@ -351,7 +351,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public new void Show()
         {
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1400d));
             base.Show();
         }
@@ -361,7 +361,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public new void ShowDialog()
         {
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1400d));
             base.ShowDialog();
         }
@@ -374,14 +374,14 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// <param name="Power">Сила блюра при старте</param>
         /// <param name="Duration">Количество миллисекунд для анимации</param>
         /// <param name="EnterToOriginValue">Возвратиться к текущему значению</param>
-        public static void AnimateBlurEffect(OPLAnimationManager? SourceManagerAnimation, in BlurEffect Effect,
+        public static void AnimateBlurEffect(AnimationManager? SourceManagerAnimation, in BlurEffect Effect,
             uint Power, double Duration = 700d, bool EnterToOriginValue = true)
         {
             if (EnterToOriginValue)
-                OPLAnimationManager.AnimateTakingZeroFromTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
+                AnimationManager.AnimateTakingZeroFromTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
                     (double)Power, 0d, TimeSpan.FromMilliseconds(Duration));
             else
-                OPLAnimationManager.AnimateTakingZeroTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
+                AnimationManager.AnimateTakingZeroTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
                     (double)Power, TimeSpan.FromMilliseconds(Duration));
         }
     }

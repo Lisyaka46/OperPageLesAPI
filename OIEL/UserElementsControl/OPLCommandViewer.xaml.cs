@@ -1,6 +1,5 @@
-﻿using IEL.UserElementsControl.Base;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using IEL.CORE.Animation;
+using IEL.UserElementsControl.Base;
 using OPLAPI.CORE;
 using OPLAPI.OIEL.UserElementsControl.Interfaces;
 using System.Windows;
@@ -14,17 +13,12 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Логика взаимодействия для OPLCommandViewer.xaml
     /// </summary>
-    public partial class OPLCommandViewer : IELContainerBase, IOPERCommandViewer, IOPLAnimate
+    public partial class OPLCommandViewer : IELContainerBase, IOPERCommandViewer
     {
         /// <summary>
         /// Главный объект отображения текста
         /// </summary>
         private TextBlock TextBlockHead;
-
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         #region Properties
 
@@ -289,7 +283,7 @@ namespace OPLAPI.OIEL.UserElementsControl
                     IndicatorLoading.Stop();
                 };
             }
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
+            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(480d));
             SourceTokenAsyncLoading = new();
             IndicatorLoading.Play();
@@ -337,7 +331,7 @@ namespace OPLAPI.OIEL.UserElementsControl
                     IndicatorLoading.Stop();
                 };
             }
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
+            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(480d));
             SourceTokenAsyncLoading = new();
             IndicatorLoading.Play();
@@ -424,7 +418,7 @@ namespace OPLAPI.OIEL.UserElementsControl
             if (SourceTokenAsyncWhile == null) throw new Exception("Невозможно отменить выполнение асинхронной операции не запустив её!");
             AsyncIndicator.Dispatcher.Invoke(() =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, AsyncIndicator, OpacityProperty,
+                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, AsyncIndicator, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(400d));
             });
             SourceTokenAsyncWhile.Cancel();
