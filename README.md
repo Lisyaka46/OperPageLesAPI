@@ -1,5 +1,5 @@
 # OperPageLes API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)
-[![Подписаться на канал](https://img.shields.io/badge/Telegram-Oper_Page_les-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/OperPageLes)
+[![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)
 <br>Библиотека предоставляющая связь между программой/системой OperPageLes и вашим проектом.<br>
 В библиотеке реализованы объекты интерфейса, которые используются в OPL.<br>
 ___Их также можно добавить в ваш проект для единого интерфейса.___<br><br>
@@ -12,10 +12,11 @@ API предоставляет доступ к таким функциям ка�
 > _Функция которая позволяет добавлять собственные страничные приложения для OPL_<br>
 
 ## Как используется анимирование в OPL
-Анимирование любого объекта интерфейса исполняется через его внутреннее свойство менеджера анимаций `MenegerAnimation`.<br>
+(АНИМИРОВАНИЕ ПЕРЕНЕСЕНО В БИБЛИОТЕКУ [IEL](https://github.com/Lisyaka46/IEL))<br>
+~~Анимирование любого объекта интерфейса исполняется через его внутреннее свойство менеджера анимаций `MenegerAnimation`.<br>
 Обработка анимирования происходит через статичную функцию класса `AnimateTakingZeroTo`/`AnimateTakingZeroFromTo` где передаётся сам менеджер, анимируемый элемент, его свойство, начальное и конечное/только конечное значения, время в структуре `TimeSpan`<br>
 Есть возможность получить клон элемента анимации **WPF** через сам объект менеджера анимаций. Функция `GetCloneAnimationElementFromType` принимает входной тип который хранится и обрабатывается в менеджере: `DoubleAnimation`, `ThicknessAnimation` и т.п.
-Если этот тип может обрабатываться менеджером то он вернёт ожидаемый тип объекта, инчае нет.
+Если этот тип может обрабатываться менеджером то он вернёт ожидаемый тип объекта, инчае нет.~~
 
 ## Как работает обработка форматированного текста BIU
 Обработка форматированной строки происходит посредством ключевых символв в тексте.<br>
