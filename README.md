@@ -1,6 +1,7 @@
-# OperPageLes API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)
-[![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)
-<br>Библиотека предоставляющая связь между программой/системой OperPageLes и вашим проектом.<br>
+# OperPageLes <img src="Resources/GitHub/Flower.svg" width="35" height="35" alt="flower">API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)
+[![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel) <br>
+<br> _Я перепишу как-нибудь описание проекта..._ <br><br>
+Библиотека предоставляющая связь между программой/системой OperPageLes и вашим проектом.<br>
 В библиотеке реализованы объекты интерфейса, которые используются в OPL.<br>
 ___Их также можно добавить в ваш проект для единого интерфейса.___<br><br>
 API предоставляет доступ к таким функциям как:<br>
