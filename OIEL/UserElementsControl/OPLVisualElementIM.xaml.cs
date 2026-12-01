@@ -1,10 +1,11 @@
-﻿using IEL.CORE.Animation;
-using IEL.Interfaces;
-using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.CORE.Animation;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
+using LibraryIEL.Interfaces;
+using LibraryIEL.UserElementsControl.Base;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
@@ -29,7 +30,7 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Логика взаимодействия для OPLVisualElementIM.xaml
     /// </summary>
-    public partial class OPLVisualElementIM : UserControl, IIELAnimate
+    public partial class OPLVisualElementIM : UserControl
     {
         #region Properties
 
@@ -255,29 +256,15 @@ namespace OPLAPI.OIEL.UserElementsControl
 
         #endregion
 
-        private AnimationManager? SourceManagerAnimation;
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public AnimationManager? ManagerAnimation
-        {
-            get => SourceManagerAnimation;
-            set
-            {
-                SourceManagerAnimation = value;
-                VisualLoading.ManagerAnimation = SourceManagerAnimation;
-            }
-        }
-
         /// <summary>
         /// Объект события активации левым щелчком мыши
         /// </summary>
-        public event IELButtonBase.ActivateHandler? OnActivateMouseLeft;
+        public event MouseButtonEventHandler? OnActivateMouseLeft;
 
         /// <summary>
         /// Объект события активации правым щелчком мыши
         /// </summary>
-        public event IELButtonBase.ActivateHandler? OnActivateMouseRight;
+        public event MouseButtonEventHandler? OnActivateMouseRight;
 
         /// <summary>
         /// Объект отображения фона
@@ -307,17 +294,17 @@ namespace OPLAPI.OIEL.UserElementsControl
             ViewBoxName.Opacity = 0d;
             ViewBoxName.Height = 0d;
             VisualLoading.Opacity = 0d;
-            VisualLoading.BorderBrush = ButtonApplication.SourceBorderBrush.SourceBrush;
+            VisualLoading.BorderBrush = ButtonApplication.BorderBrush;
 
             Margin = new(0d, 5d, 0d, 5d);
-            ButtonApplication.OnActivateMouseLeft += (sender, e) => OnActivateMouseLeft?.Invoke(this, e);
-            ButtonApplication.OnActivateMouseRight += (sender, e) => OnActivateMouseRight?.Invoke(this, e);
+            ButtonApplication.BasicActivate += (sender, e) => OnActivateMouseLeft?.Invoke(this, e);
+            ButtonApplication.AdditionalActivate += (sender, e) => OnActivateMouseRight?.Invoke(this, e);
             ButtonApplication.MouseEnter += (sender, e) =>
             {
                 ViewBoxName.Height = double.NaN;
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation,
-                    ViewBoxName, OpacityProperty, 1d, TimeSpan.FromMilliseconds(450d));
-                AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ViewBoxName, MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ViewBoxName, OpacityProperty,
+                    1d, TimeSpan.FromMilliseconds(450d));
+                ManagerAnimation.AnimateTakingZeroFromTo(ViewBoxName, MarginProperty,
                     VisualOrientationName == OrientationName.Down ?
                     new Thickness(0d, 0d, 0d, -BorderName.ActualHeight + 3d) : new(0d, -BorderName.ActualHeight + 3d, 0, 0),
                     VisualOrientationName == OrientationName.Down ?
@@ -326,9 +313,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             };
             ButtonApplication.MouseLeave += (seder, e) =>
             {
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ViewBoxName, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(450d));
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewBoxName, MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ViewBoxName, MarginProperty,
                     VisualOrientationName == OrientationName.Down ?
                     new Thickness(0d, 0d, 0d, -BorderName.ActualHeight + 3d) : new(0d, -BorderName.ActualHeight + 3d, 0, 0),
                     TimeSpan.FromMilliseconds(450d));
@@ -346,12 +333,12 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// </summary>
         public void ActivateVisualMedia()
         {
-            VisualLoading.OpenLoading();
+            VisualLoading.IsLoading = true;
             //VisualLoad.Source = Media;
             //VisualLoad.IsEnabled = true;
             //VisualLoad.Position = TimeSpan.MinValue;
             //VisualLoad.Play();
-            //if (ManagerAnimation != null)
+            //if (ManagerAnimation.IsEnabled)
             //    ManagerAnimation.DoubleAnimationType.AnimateEffect(VisualLoad, OpacityProperty, 1d, TimeSpan.FromMilliseconds(2000d));
             //else
             //    VisualLoad.Opacity = 1d;
@@ -362,11 +349,11 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// </summary>
         public void DiactivateVisualMedia()
         {
-            //if (ManagerAnimation != null)
+            //if (ManagerAnimation.IsEnabled)
             //    ManagerAnimation.DoubleAnimationType.AnimateEffect(VisualLoad, OpacityProperty, 0d, TimeSpan.FromMilliseconds(500d));
             //else
             //    VisualLoad.Opacity = 0d;
-            VisualLoading.CloseLoading();
+            VisualLoading.IsLoading = false;
             //Canvas.SetZIndex(VisualLoad, -1);
             //VisualLoad.IsEnabled = false;
         }
@@ -377,7 +364,8 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// <param name="Source">Устанавливаемое изображение</param>
         public void ChangeSourceImage(in ImageSource Source)
         {
-            ButtonApplication.ChangeImageIcon(in Source, ManagerAnimation?.GetCloneAnimationElementFromType<DoubleAnimation>());
+#warning Animation
+            //ButtonApplication.ChangeImageIcon(in Source, ManagerAnimation?.GetCloneAnimationElementFromType<DoubleAnimation>());
         }
 
         /// <summary>

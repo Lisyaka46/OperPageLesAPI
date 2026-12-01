@@ -1,6 +1,6 @@
-﻿using IEL.CORE.Animation;
-using IEL.Interfaces;
-using IEL.UserElementsControl;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.Interfaces;
+using LibraryIEL.UserElementsControl;
 using OPLAPI.CORE.Browser;
 using OPLAPI.OIEL.CORE.Browser;
 using OPLAPI.OIEL.CORE.Browser.Base;
@@ -16,23 +16,8 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Объект реализующий отображение PageBrowser
     /// </summary>
-    public partial class OPLBrowserPage : UserControl, IIELAnimate
+    public partial class OPLBrowserPage : UserControl
     {
-        private AnimationManager? _ManagerAnimation;
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public AnimationManager? ManagerAnimation
-        {
-            get => _ManagerAnimation;
-            set
-            {
-                MainPage?.ManagerAnimation = value;
-                Inlays.ForEach(i => i.ContentPage.ManagerAnimation = value);
-                _ManagerAnimation = value;
-            }
-        }
-
         /// <summary>
         /// Массив объектов страниц
         /// </summary>
@@ -250,8 +235,6 @@ namespace OPLAPI.OIEL.UserElementsControl
             {
                 MainPage = (MainPageBrowser)(Activator.CreateInstance(TypeManagerAppPage) ??
                     throw new InvalidOperationException("Не удалось создать объект главной страницы"));
-                MainPage.ManagerAnimation = ManagerAnimation;
-                MainPage.SourcePanelAction = SourcePanelAction;
                 MainPage.ApplicationPageActivated += ApplicationPageActivatedHandler;
                 InicializeMainPage = true;
             }
@@ -312,7 +295,8 @@ namespace OPLAPI.OIEL.UserElementsControl
                 Inlays[ActualIndex].Visual.SourceBackground.UsedState = false;
                 ActualIndex = -1;
             }
-            MainPageController.NextElement(MainPage, false);
+#warning PageController
+            //MainPageController.NextElement(MainPage, false);
             MainPage.Focus();
             MainPageActivated?.Invoke(null, EventArgs.Empty);
         }
@@ -407,7 +391,8 @@ namespace OPLAPI.OIEL.UserElementsControl
             else if (ActivateMainPage) ActivateMainPage = false;
             PageBrowser Page = Source.ContentPage;
             Source.Visual.SourceBackground.UsedState = true;
-            MainPageController.NextElement(Page, Index >= ActualIndex);
+#warning PageController
+            //MainPageController.NextElement(Page, Index >= ActualIndex);
             ActualIndex = Index;
             InlayActivated?.Invoke(null, Source);
         }
@@ -419,7 +404,7 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// <param name="RightAlign">Ориентация позиционирования открытия</param>
         public void ActivateCustomPageBrowser(PageBrowser SourcePage, bool RightAlign = true)
         {
-            if (SourcePage.GetType() == MainPageController.ActualPage?.GetType()) return;
+            if (SourcePage.GetType() == MainPageController.ActualContent?.GetType()) return;
             else if (!ActivateCustomPage)
             {
                 if (ActivateMainPage) ActivateMainPage = false;
@@ -432,7 +417,8 @@ namespace OPLAPI.OIEL.UserElementsControl
                 ActivateCustomPage = true;
                 ActualIndex = -1;
             }
-            MainPageController.NextElement(SourcePage, RightAlign);
+#warning PageController
+            //MainPageController.NextElement(SourcePage, RightAlign);
             CustomPageActivated?.Invoke(null, EventArgs.Empty);
         }
         #endregion
@@ -444,7 +430,6 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// <param name="Content">Страница содержимого вкладки</param>
         private Inlay AddInlay(in PageBrowser Content)
         {
-            Content.ManagerAnimation = ManagerAnimation;
             Inlay InlayData = Inlay.InicializeInlay(Content);
             Binding binding = new()
             {
@@ -457,9 +442,9 @@ namespace OPLAPI.OIEL.UserElementsControl
             StackPanelInlays.Children.Add(InlayData.Visual);
             InlayData.Visual.UpdateLayout();
 
-            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, InlayData.Visual, WidthProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(InlayData.Visual, WidthProperty,
                 0d, InlayData.Visual.ActualWidth, TimeSpan.FromMilliseconds(350d));
-            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, InlayData.Visual, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(InlayData.Visual, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(400d));
             return InlayData;
         }
@@ -474,24 +459,25 @@ namespace OPLAPI.OIEL.UserElementsControl
             if (Inlays.IndexOf(Source) is int Index && Index == -1) return;
             int IndexNext = NextIndex(Index, Inlays.Count - 1);
             Inlay SourceInlay = Inlays[Index];
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(SourceInlay.Visual, MarginProperty,
                     new Thickness(0), TimeSpan.FromMilliseconds(350d));
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceInlay.Visual, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(SourceInlay.Visual, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(350d));
-                DoubleAnimation animationDouble = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animationDouble.Duration = TimeSpan.FromMilliseconds(400d);
-                animationDouble.From = SourceInlay.Visual.Width;
-                animationDouble.To = 0d;
-                animationDouble.FillBehavior = FillBehavior.Stop;
-                animationDouble.Completed += (sender, e) =>
-                {
-                    SourceInlay.Visual.Width = 0d;
-                    StackPanelInlays.Children.Remove(SourceInlay.Visual);
-                    SourceInlay.Dispose();
-                };
-                SourceInlay.Visual.BeginAnimation(WidthProperty, animationDouble);
+#warning Animation
+                //DoubleAnimation animationDouble = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animationDouble.Duration = TimeSpan.FromMilliseconds(400d);
+                //animationDouble.From = SourceInlay.Visual.Width;
+                //animationDouble.To = 0d;
+                //animationDouble.FillBehavior = FillBehavior.Stop;
+                //animationDouble.Completed += (sender, e) =>
+                //{
+                //    SourceInlay.Visual.Width = 0d;
+                //    StackPanelInlays.Children.Remove(SourceInlay.Visual);
+                //    SourceInlay.Dispose();
+                //};
+                //SourceInlay.Visual.BeginAnimation(WidthProperty, animationDouble);
             }
             else
             {
@@ -507,7 +493,8 @@ namespace OPLAPI.OIEL.UserElementsControl
                     if (MainPage == null) throw ExceptionManagerAppPage;
                     ActualIndex = -1;
                     MainPageController.CloseElement();
-                    MainPageController.NextElement(MainPage, true);
+#warning PageController
+                    //MainPageController.NextElement(MainPage, true);
                 }
                 else
                 {

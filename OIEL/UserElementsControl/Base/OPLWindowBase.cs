@@ -1,6 +1,6 @@
-﻿using IEL.CORE.Animation;
-using IEL.Interfaces;
-using IEL.UserElementsControl;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.Interfaces;
+using LibraryIEL.UserElementsControl;
 using OPLAPI.OIEL.CORE.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +14,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
     /// <summary>
     /// Базовый класс реализации окна
     /// </summary>
-    public partial class OPLWindowBase : Window, IIELAnimate, IOPLElementBaseContent, IDisposable
+    public abstract class OPLWindowBase : Window, IDisposable
     {
         #region UIElements
         /// <summary>
@@ -252,19 +252,9 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public IELPanelAction? SourcePanelAction { get; }
 
-        private AnimationManager? SourceManagerAnimation;
         /// <summary>
-        /// Объект менеджера анимаций настроек OPL
+        /// 
         /// </summary>
-        public virtual AnimationManager? ManagerAnimation
-        {
-            get => SourceManagerAnimation;
-            set
-            {
-                SourceManagerAnimation = value;
-            }
-        }
-
         public OPLWindowBase()
         {
             ImageIcon = new()
@@ -341,8 +331,6 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public void Dispose()
         {
-            if (ShowActivated)
-            ManagerAnimation = null;
             GC.SuppressFinalize(this);
         }
 
@@ -351,7 +339,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public new void Show()
         {
-            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1400d));
             base.Show();
         }
@@ -361,7 +349,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// </summary>
         public new void ShowDialog()
         {
-            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1400d));
             base.ShowDialog();
         }
@@ -369,19 +357,18 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         /// <summary>
         /// Анимировать эффект блюра - сигнализируя изменение
         /// </summary>
-        /// <param name="SourceManagerAnimation">Передаваемый менеджер анимаций</param>
         /// <param name="Effect">Объект эффекта анимации</param>
         /// <param name="Power">Сила блюра при старте</param>
         /// <param name="Duration">Количество миллисекунд для анимации</param>
         /// <param name="EnterToOriginValue">Возвратиться к текущему значению</param>
-        public static void AnimateBlurEffect(AnimationManager? SourceManagerAnimation, in BlurEffect Effect,
+        public static void AnimateBlurEffect(in BlurEffect Effect,
             uint Power, double Duration = 700d, bool EnterToOriginValue = true)
         {
             if (EnterToOriginValue)
-                AnimationManager.AnimateTakingZeroFromTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
-                    (double)Power, 0d, TimeSpan.FromMilliseconds(Duration));
+                ManagerAnimation.AnimateTakingZeroFromTo(Effect, BlurEffect.RadiusProperty,
+                    Power, 0d, TimeSpan.FromMilliseconds(Duration));
             else
-                AnimationManager.AnimateTakingZeroTo(SourceManagerAnimation, Effect, BlurEffect.RadiusProperty,
+                ManagerAnimation.AnimateTakingZeroTo(Effect, BlurEffect.RadiusProperty,
                     (double)Power, TimeSpan.FromMilliseconds(Duration));
         }
     }

@@ -1,7 +1,7 @@
-﻿using IEL.CORE.Animation;
-using IEL.Interfaces;
-using IEL.UserElementsControl;
-using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.Interfaces;
+using LibraryIEL.UserElementsControl;
+using LibraryIEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.Windows;
@@ -55,20 +55,20 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
         }
         #endregion
 
-        #region Palette
-        /// <summary>
-        /// Объект палитры
-        /// </summary>
-        public override PaletteData Palette
-        {
-            get => base.Palette;
-            set
-            {
-                ButtonUnClip.Palette = value;
-                base.Palette = value;
-            }
-        }
-        #endregion
+        //#region Palette
+        ///// <summary>
+        ///// Объект палитры
+        ///// </summary>
+        //public override PaletteData Palette
+        //{
+        //    get => base.Palette;
+        //    set
+        //    {
+        //        ButtonUnClip.Palette = value;
+        //        base.Palette = value;
+        //    }
+        //}
+        //#endregion
 
         #region Background
         /// <summary>
@@ -149,7 +149,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
                 new(true,
                     (sender, e) =>
                     {
-                        AnimationManager.AnimateTakingZeroTo(((IIELAnimate)sender).ManagerAnimation, ((NetworkClipElementBase)sender).ButtonUnClip, WidthProperty,
+                        ManagerAnimation.AnimateTakingZeroTo(((NetworkClipElementBase)sender).ButtonUnClip, WidthProperty,
                             (bool)e.NewValue ? 35d : 0d, TimeSpan.FromMilliseconds(500d));
                     }));
 
@@ -198,7 +198,6 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
             {
                 Width = 35d,
                 Height = 30d,
-                HeightViewBox = 40d,
                 Text = "0",
                 Palette = Palette,
                 Padding = new(2d),
@@ -207,7 +206,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Base
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
             };
-            ButtonUnClip.OnActivateMouseLeft += (sender, e) => UnClipElement?.Invoke(sender, e);
+            ButtonUnClip.BasicActivate += (sender, e) => UnClipElement?.Invoke(sender, e);
             Grid.SetColumn(ButtonUnClip, 0);
             MainGrid.Children.Add(ButtonUnClip);
             #endregion

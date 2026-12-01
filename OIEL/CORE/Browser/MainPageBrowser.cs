@@ -1,4 +1,4 @@
-﻿using IEL.CORE.Animation;
+﻿using LibraryIEL.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser.Base;
 using OPLAPI.OIEL.CORE.Interfaces.Browser;
 using OPLAPI.OIEL.UserElementsControl;
@@ -99,10 +99,9 @@ namespace OPLAPI.OIEL.CORE.Browser
         /// <param name="VisualAppPage">Визуальный элемент страничного приложения</param>
         internal void SetVisualInit(OPLVisualElementIM VisualAppPage)
         {
-            VisualAppPage.ManagerAnimation = ManagerAnimation;
             VisualAppPage.Width = ConstSizeIconsAppPages.Width;
             VisualAppPage.Height = ConstSizeIconsAppPages.Height;
-            AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, VisualAppPage, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(VisualAppPage, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(500d));
             MainPanelAllApplicationPages.Children.Add(VisualAppPage);
         }

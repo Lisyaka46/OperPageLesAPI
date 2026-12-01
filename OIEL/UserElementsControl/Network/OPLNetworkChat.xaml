@@ -6,7 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:Base="clr-namespace:OPLAPI.OIEL.UserElementsControl.Base"
     xmlns:OIEL="clr-namespace:OPLAPI.OIEL.UserElementsControl"
-    xmlns:IEL="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
     mc:Ignorable="d" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" SenderTextPoint="Заголовок" SenderPadding="2,2,2,0" BorderThicknessTop="3">
     <Grid>
         <Grid.ColumnDefinitions>

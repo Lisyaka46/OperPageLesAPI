@@ -1,6 +1,4 @@
-﻿using IEL.CORE.Animation;
-using IEL.UserElementsControl;
-using OPLAPI.OIEL.CORE.Interfaces.Browser;
+﻿using OPLAPI.OIEL.CORE.Interfaces.Browser;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -70,26 +68,11 @@ namespace OPLAPI.OIEL.CORE.Browser
 
         #endregion
 
+#warning IELPanelAction
         /// <summary>
         /// Объект панели действий подключаемый к контенту страницы браузера OPL
         /// </summary>
-        public IELPanelAction? SourcePanelAction { get; set; }
-
-        /// <summary>
-        /// Данные менеджера анимаций
-        /// </summary>
-        private AnimationManager? SourceManagerAnimation;
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public virtual AnimationManager? ManagerAnimation
-        {
-            get => SourceManagerAnimation;
-            set
-            {
-                SourceManagerAnimation = value;
-            }
-        }
+        //public IELPanelAction? SourcePanelAction { get; set; }
 
         /// <summary>
         /// Cобытие фокусировки на элемент страницы браузера
@@ -120,7 +103,6 @@ namespace OPLAPI.OIEL.CORE.Browser
         public void Dispose()
         {
             Content = null;
-            SourcePanelAction = null;
             Disposed?.Invoke(this);
             GC.SuppressFinalize(this);
         }

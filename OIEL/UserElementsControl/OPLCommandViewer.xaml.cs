@@ -1,10 +1,11 @@
-﻿using IEL.CORE.Animation;
-using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.UserElementsControl.Base;
 using OPLAPI.CORE;
 using OPLAPI.OIEL.UserElementsControl.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
@@ -13,7 +14,7 @@ namespace OPLAPI.OIEL.UserElementsControl
     /// <summary>
     /// Логика взаимодействия для OPLCommandViewer.xaml
     /// </summary>
-    public partial class OPLCommandViewer : IELContainerBase, IOPERCommandViewer
+    public partial class OPLCommandViewer : IELContainerBase, ICommandViewer
     {
         /// <summary>
         /// Главный объект отображения текста
@@ -118,19 +119,19 @@ namespace OPLAPI.OIEL.UserElementsControl
         /// <summary>
         /// Левая активация кнопки в элементе визуализатора
         /// </summary>
-        public event IELButtonBase.ActivateHandler? ButtonDelete_OnActivateMouseLeft
+        public event MouseButtonEventHandler? ButtonDelete_OnActivateMouseLeft
         {
-            add => IELButtonDeleteElement.OnActivateMouseLeft += value;
-            remove => IELButtonDeleteElement.OnActivateMouseLeft -= value;
+            add => IELButtonDeleteElement.BasicActivate += value;
+            remove => IELButtonDeleteElement.BasicActivate -= value;
         }
 
         /// <summary>
         /// Правая активация кнопки в элементе визуализатора
         /// </summary>
-        public event IELButtonBase.ActivateHandler? ButtonDelete_OnActivateMouseRight
+        public event MouseButtonEventHandler? ButtonDelete_OnActivateMouseRight
         {
-            add => IELButtonDeleteElement.OnActivateMouseRight += value;
-            remove => IELButtonDeleteElement.OnActivateMouseRight -= value;
+            add => IELButtonDeleteElement.AdditionalActivate += value;
+            remove => IELButtonDeleteElement.AdditionalActivate -= value;
         }
 
         public OPLCommandViewer()
@@ -236,17 +237,18 @@ namespace OPLAPI.OIEL.UserElementsControl
             if (SourceTokenAsyncWhile.IsCancellationRequested)
                 throw new Exception("Невозможно зарегестрировать токен операция которого уже была отменена.");
 
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                DoubleAnimation AnimationDoubleGradientStops = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                AnimationDoubleGradientStops.RepeatBehavior = RepeatBehavior.Forever;
-                AnimationDoubleGradientStops.AutoReverse = true;
-                AnimationDoubleGradientStops.EasingFunction = null;
-                AnimationDoubleGradientStops.Duration = TimeSpan.FromSeconds(1d);
-                AnimationDoubleGradientStops.From = 0d;
-                AnimationDoubleGradientStops.To = 1d;
+#warning Animation
+                //DoubleAnimation AnimationDoubleGradientStops = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //AnimationDoubleGradientStops.RepeatBehavior = RepeatBehavior.Forever;
+                //AnimationDoubleGradientStops.AutoReverse = true;
+                //AnimationDoubleGradientStops.EasingFunction = null;
+                //AnimationDoubleGradientStops.Duration = TimeSpan.FromSeconds(1d);
+                //AnimationDoubleGradientStops.From = 0d;
+                //AnimationDoubleGradientStops.To = 1d;
 
-                AsyncIndicator.BeginAnimation(OpacityProperty, AnimationDoubleGradientStops);
+                //AsyncIndicator.BeginAnimation(OpacityProperty, AnimationDoubleGradientStops);
             }
             else
                 AsyncIndicator.Opacity = 1d;
@@ -271,19 +273,20 @@ namespace OPLAPI.OIEL.UserElementsControl
                 "Невозможно визуализировать ожидание так как текущее ожидание не завершилось!\n" +
                 "Завершение визуализации команды.");
             DoubleAnimation? animation = null;
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.To = 0d;
-                animation.Duration = TimeSpan.FromMilliseconds(480d);
-                animation.FillBehavior = FillBehavior.Stop;
-                animation.Completed += (sender, e) =>
-                {
-                    IndicatorLoading.Opacity = 0d;
-                    IndicatorLoading.Stop();
-                };
+#warning Animation
+                //animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.To = 0d;
+                //animation.Duration = TimeSpan.FromMilliseconds(480d);
+                //animation.FillBehavior = FillBehavior.Stop;
+                //animation.Completed += (sender, e) =>
+                //{
+                //    IndicatorLoading.Opacity = 0d;
+                //    IndicatorLoading.Stop();
+                //};
             }
-            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IndicatorLoading, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(480d));
             SourceTokenAsyncLoading = new();
             IndicatorLoading.Play();
@@ -319,19 +322,20 @@ namespace OPLAPI.OIEL.UserElementsControl
                 "Невозможно визуализировать ожидание так как текущее ожидание не завершилось!\n" +
                 "Завершение визуализации команды.");
             DoubleAnimation? animation = null;
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.To = 0d;
-                animation.Duration = TimeSpan.FromMilliseconds(480d);
-                animation.FillBehavior = FillBehavior.Stop;
-                animation.Completed += (sender, e) =>
-                {
-                    IndicatorLoading.Opacity = 0d;
-                    IndicatorLoading.Stop();
-                };
+#warning Animation
+                //animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.To = 0d;
+                //animation.Duration = TimeSpan.FromMilliseconds(480d);
+                //animation.FillBehavior = FillBehavior.Stop;
+                //animation.Completed += (sender, e) =>
+                //{
+                //    IndicatorLoading.Opacity = 0d;
+                //    IndicatorLoading.Stop();
+                //};
             }
-            AnimationManager.AnimateTakingZeroTo(ManagerAnimation, IndicatorLoading, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IndicatorLoading, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(480d));
             SourceTokenAsyncLoading = new();
             IndicatorLoading.Play();
@@ -418,7 +422,7 @@ namespace OPLAPI.OIEL.UserElementsControl
             if (SourceTokenAsyncWhile == null) throw new Exception("Невозможно отменить выполнение асинхронной операции не запустив её!");
             AsyncIndicator.Dispatcher.Invoke(() =>
             {
-                AnimationManager.AnimateTakingZeroTo(ManagerAnimation, AsyncIndicator, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(AsyncIndicator, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(400d));
             });
             SourceTokenAsyncWhile.Cancel();

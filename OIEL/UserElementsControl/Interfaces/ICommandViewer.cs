@@ -6,7 +6,7 @@ namespace OPLAPI.OIEL.UserElementsControl.Interfaces
     /// <summary>
     /// Интерфейс объекта визуализации вывода команды в системе
     /// </summary>
-    public interface IOPERCommandViewer : ICommandViewer
+    public interface ICommandViewer : InterpreterCommand.Interfaices.ICommandViewer
     {
         /// <summary>
         /// Добавить новый <b>форматированный</b> текст

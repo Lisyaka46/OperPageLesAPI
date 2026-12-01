@@ -1,5 +1,5 @@
-﻿using IEL.UserElementsControl;
-using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.UserElementsControl;
+using LibraryIEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Palettes;
 using OPLAPI.OIEL.CORE.Browser;
 using System.Windows;
@@ -142,7 +142,7 @@ namespace OPLAPI.OIEL.UserElementsControl
             InitializeComponent();
             TextBlockHead.Foreground = SourceForeground.SourceBrush;
 
-            IELButtonCloseInlay.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCloseInlay.BasicActivate += (sender, e) =>
             {
                 CloseInlay?.Invoke(sender, this);
                 e.Handled = true;

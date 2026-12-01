@@ -42,9 +42,7 @@
 
   <ItemGroup>
 	  <ProjectReference Include="..\..\IEL\LibraryIEL\LibraryIEL.csproj" />
-	  <ProjectReference Include="..\..\InterpreterCommand\Interpreter\Interpreter.csproj">
-		  <PrivateAssets>all</PrivateAssets>
-	  </ProjectReference>
+	  <ProjectReference Include="..\..\Interpreter\StarInterpreter\StarInterpreter.csproj" />
   </ItemGroup>
 
   <ItemGroup>

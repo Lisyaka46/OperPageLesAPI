@@ -1,4 +1,5 @@
 ﻿using IEL.CORE.Themes;
+using LibraryIEL.CORE.Themes;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.IO;
 using System.Reflection;
@@ -52,7 +53,7 @@ namespace OPLAPI.CORE.Themes
             get => ActiveTheme.TypeEnumPalette;
             private set
             {
-                if (value == null || (!value.IsEnum && Enum.GetUnderlyingType(value) != IEL.CORE.Themes.Theme.EnumUnderlyingTypePalette))
+                if (value == null || (!value.IsEnum && Enum.GetUnderlyingType(value) != LibraryIEL.CORE.Themes.Theme.EnumUnderlyingTypePalette))
                     throw new ArgumentException("Невозможно выделить тип, который не подходит под (Enum : uint)");
                 else ActiveTheme.TypeEnumPalette = value;
             }
@@ -149,7 +150,7 @@ namespace OPLAPI.CORE.Themes
         private static void UpdateListThemes(bool InvokeEvent)
         {
             DirectoryThemesInfo.Refresh();
-            InstalledThemes = [.. DirectoryThemesInfo.GetFiles().Where((i) => i.Extension.Equals(IEL.CORE.Themes.Theme.ExtensionThemeFile))
+            InstalledThemes = [.. DirectoryThemesInfo.GetFiles().Where((i) => i.Extension.Equals(LibraryIEL.CORE.Themes.Theme.ExtensionThemeFile))
                 .Select((i) => i.FullName)];
             if (InvokeEvent) ThemeListUpdated?.Invoke(null, EventArgs.Empty);
         }
@@ -160,7 +161,7 @@ namespace OPLAPI.CORE.Themes
         public static async Task UpdateTheme(string PathFileTheme)
         {
             FileInfo Info = new(PathFileTheme);
-            if (!Info.Exists || !Info.Extension.Equals(IEL.CORE.Themes.Theme.ExtensionThemeFile))
+            if (!Info.Exists || !Info.Extension.Equals(LibraryIEL.CORE.Themes.Theme.ExtensionThemeFile))
                 throw new ArgumentException("Невозможно установить тему, так как файл не существует или не соответствует расширению");
             byte[] BytesDataTheme = await File.ReadAllBytesAsync(Info.FullName);
             ActiveTheme.DictionaryPalette.Clear();
@@ -188,14 +189,14 @@ namespace OPLAPI.CORE.Themes
 
             string NameEnumType = Encoding.UTF8.GetString(BytesDataFile.Slice(Offset, CountBytesNameType));
             Offset += CountBytesNameType;
-            TypeEnumTheme = IEL.CORE.Themes.Theme.GetEnumSpectrumType(Assembly.GetCallingAssembly(), NameEnumType) ??
+            TypeEnumTheme = LibraryIEL.CORE.Themes.Theme.GetEnumSpectrumType(Assembly.GetCallingAssembly(), NameEnumType) ??
                 throw new Exception("Тип перечисления использующийся в теме не найден");
             uint[] ValuesEnumType = [.. Enum.GetValues(TypeEnumTheme).Cast<uint>()];
             Result = new(ValuesEnumType.Length);
             foreach (uint Key in ValuesEnumType)
                 Result[Key] = PaletteData.UnknownPaletteData;
 
-            LengthByte = Marshal.SizeOf(IEL.CORE.Themes.Theme.EnumUnderlyingTypePalette);
+            LengthByte = Marshal.SizeOf(LibraryIEL.CORE.Themes.Theme.EnumUnderlyingTypePalette);
             uint SourceKey;
             while (Offset < BytesDataFile.Length)
             {
@@ -271,7 +272,7 @@ namespace OPLAPI.CORE.Themes
             {
                 if (ActiveTheme.TypeEnumPalette == null)
                     throw new Exception("Невозможно создать новую тему не выделив тип перечисления для спектров палитры");
-                OriginPathTheme = $"{DirectoryThemesApplication}{NameTheme}{IEL.CORE.Themes.Theme.ExtensionThemeFile}";
+                OriginPathTheme = $"{DirectoryThemesApplication}{NameTheme}{LibraryIEL.CORE.Themes.Theme.ExtensionThemeFile}";
                 StreamNewTheme = new(OriginPathTheme, FileMode.Create, FileAccess.ReadWrite);
                 byte[] NameTypeBytes = Encoding.UTF8.GetBytes(ActiveTheme.TypeEnumPalette.Name);
                 await StreamNewTheme.WriteAsync(BitConverter.GetBytes((ushort)NameTypeBytes.Length));
@@ -286,7 +287,7 @@ namespace OPLAPI.CORE.Themes
             else
             {
                 FileStream StreamRead = new(OriginPathTheme, FileMode.Open, FileAccess.Read);
-                OriginPathTheme = $"{DirectoryThemesApplication}{NameTheme}{IEL.CORE.Themes.Theme.ExtensionThemeFile}";
+                OriginPathTheme = $"{DirectoryThemesApplication}{NameTheme}{LibraryIEL.CORE.Themes.Theme.ExtensionThemeFile}";
                 StreamNewTheme = new(OriginPathTheme, FileMode.Create, FileAccess.ReadWrite);
                 await StreamRead.CopyToAsync(StreamNewTheme);
                 StreamRead.Close();

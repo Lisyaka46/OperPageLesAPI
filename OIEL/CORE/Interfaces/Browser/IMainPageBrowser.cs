@@ -10,7 +10,7 @@ namespace OPLAPI.OIEL.CORE.Interfaces.Browser
     /// <remarks>
     /// Интерфейс реализует базовая страница браузера, предоставляя контейнер для выбора открываемого страничного приложения
     /// </remarks>
-    internal interface IMainPageBrowser : IPageBrowser, IOPLElementBaseContent
+    internal interface IMainPageBrowser : IPageBrowser
     {
         /// <summary>
         /// Массив всех страничных приложений доступный только для чтения

@@ -1,4 +1,4 @@
-﻿using IEL.CORE.Animation;
+﻿using LibraryIEL.CORE.Animation;
 using OPLAPI.OIEL.CORE.Network;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows;
@@ -119,14 +119,13 @@ namespace OPLAPI.OIEL.UserElementsControl.Network
                             CornerRadius = new(5),
                             Margin = new(0),
                             TextFileName = $"{NetworkInfo.FilesInfo[i].FileName}.{NetworkInfo.FilesInfo[i].FileExtension}",
-                            ManagerAnimation = ManagerAnimation,
                         };
                         Element.MathSizeFile(NetworkInfo.FilesInfo[i].LengthFileData);
                     }
                     StackPanelClip.Children.Add(Element);
-                    AnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, Element, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroFromTo(Element, OpacityProperty,
                         0d, 1d, TimeSpan.FromMilliseconds(500d));
-                    AnimationManager.AnimateTakingZeroTo(ManagerAnimation, Element, MarginProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(Element, MarginProperty,
                         new Thickness(3), TimeSpan.FromMilliseconds(500d));
                 }
             }
