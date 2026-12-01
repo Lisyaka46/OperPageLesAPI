@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="263" viewBox="-150 -150 843.67 866.91">
+<defs>
+    <linearGradient id="p0-fill" x1="228.79" y1="24.68" x2="345.73" y2="186.55" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#931417"/>
+        <stop offset="0.21" stop-color="#971518"/>
+        <stop offset="0.43" stop-color="#a41a1a"/>
+        <stop offset="0.67" stop-color="#ba221f"/>
+        <stop offset="0.91" stop-color="#d82d26"/>
+        <stop offset="1" stop-color="#e6332a"/>
+    </linearGradient>
+    <linearGradient id="p0-stroke" x1="184.21" y1="109.11" x2="359.45" y2="109.11" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d82b28"/>
+        <stop offset="0.23" stop-color="#d32927"/>
+        <stop offset="0.47" stop-color="#c72624"/>
+        <stop offset="0.7" stop-color="#b32120"/>
+        <stop offset="0.93" stop-color="#971a1a"/>
+        <stop offset="0.96" stop-color="#94191a"/>
+    </linearGradient>
+    <linearGradient id="p1-fill" x1="405.11" y1="244.93" x2="539.06" y2="76.58" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#b17f4a"/>
+        <stop offset="0.18" stop-color="#a07448"/>
+        <stop offset="0.55" stop-color="#755943"/>
+        <stop offset="0.69" stop-color="#634e42"/>
+    </linearGradient>
+    <linearGradient id="p1-stroke" x1="320.53" y1="180.82" x2="543.67" y2="180.82" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#634f42"/>
+        <stop offset="0.22" stop-color="#675142"/>
+        <stop offset="0.44" stop-color="#735843"/>
+        <stop offset="0.66" stop-color="#876545"/>
+        <stop offset="0.88" stop-color="#a37648"/>
+        <stop offset="0.96" stop-color="#b07e4a"/>
+    </linearGradient>
+    <linearGradient id="p2-fill" x1="553.88" y1="362.1" x2="368.31" y2="394.14" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e6007e"/>
+        <stop offset="0.39" stop-color="#e42a79"/>
+        <stop offset="0.93" stop-color="#e36174"/>
+    </linearGradient>
+    <linearGradient id="p2-stroke" x1="320.53" y1="386.09" x2="543.67" y2="386.09" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e5167e"/>
+        <stop offset="0.22" stop-color="#e41a7d"/>
+        <stop offset="0.44" stop-color="#e4267b"/>
+        <stop offset="0.66" stop-color="#e33a79"/>
+        <stop offset="0.88" stop-color="#e15675"/>
+        <stop offset="0.96" stop-color="#e16274"/>
+    </linearGradient>
+    <linearGradient id="p3-fill" x1="328.31" y1="588.08" x2="202.7" y2="368" gradientUnits="userSpaceOnUse">
+        <stop offset="0.07" stop-color="#662483"/>
+        <stop offset="0.33" stop-color="#66479a"/>
+        <stop offset="0.66" stop-color="#676db2"/>
+        <stop offset="0.83" stop-color="#687cbc"/>
+    </linearGradient>
+    <linearGradient id="p3-stroke" x1="184.21" y1="457.91" x2="359.45" y2="457.91" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#66328a"/>
+        <stop offset="0.18" stop-color="#66368c"/>
+        <stop offset="0.36" stop-color="#664294"/>
+        <stop offset="0.54" stop-color="#6656a2"/>
+        <stop offset="0.73" stop-color="#6772b5"/>
+        <stop offset="0.78" stop-color="#687cbc"/>
+    </linearGradient>
+    <linearGradient id="p4-fill" x1="4" y1="386.14" x2="219.14" y2="386.14" gradientUnits="userSpaceOnUse">
+        <stop offset="0.1" stop-color="#f9b233"/>
+        <stop offset="0.25" stop-color="#f8c04f"/>
+        <stop offset="0.47" stop-color="#f7d375"/>
+        <stop offset="0.68" stop-color="#f6e090"/>
+        <stop offset="0.86" stop-color="#f6e9a1"/>
+        <stop offset="1" stop-color="#f6eca7"/>
+    </linearGradient>
+    <linearGradient id="p4-stroke" x1="0" y1="386.14" x2="223.14" y2="386.14" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f5eba6"/>
+        <stop offset="0.22" stop-color="#f5e9a3"/>
+        <stop offset="0.34" stop-color="#f5e59b"/>
+        <stop offset="0.44" stop-color="#f5df8d"/>
+        <stop offset="0.52" stop-color="#f6d579"/>
+        <stop offset="0.6" stop-color="#f7c960"/>
+        <stop offset="0.67" stop-color="#f8ba41"/>
+        <stop offset="0.7" stop-color="#f9b333"/>
+    </linearGradient>
+    <linearGradient id="p5-fill" x1="79.01" y1="115.83" x2="132.11" y2="271.57" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#008d36"/>
+        <stop offset="0.18" stop-color="#048e36"/>
+        <stop offset="0.38" stop-color="#119339"/>
+        <stop offset="0.58" stop-color="#279c3e"/>
+        <stop offset="0.79" stop-color="#45a844"/>
+        <stop offset="0.96" stop-color="#64b44b"/>
+    </linearGradient>
+    <linearGradient id="p5-stroke" x1="0" y1="180.82" x2="223.14" y2="180.82" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#63b44c"/>
+        <stop offset="0.2" stop-color="#65b34b"/>
+        <stop offset="0.31" stop-color="#6db34a"/>
+        <stop offset="0.4" stop-color="#7bb347"/>
+        <stop offset="0.48" stop-color="#8fb344"/>
+        <stop offset="0.56" stop-color="#a8b340"/>
+        <stop offset="0.62" stop-color="#c8b33b"/>
+        <stop offset="0.68" stop-color="#ecb335"/>
+        <stop offset="0.7" stop-color="#f9b333"/>
+    </linearGradient>
+</defs>
+<style>
+  .flower {
+    transform-origin: 271.83px 283.45px;
+    animation:
+      rotate-slow 25s linear infinite,
+      shimmer 6s ease-in-out 2.1s infinite;
+  }
+  .petal {
+    transform-box: view-box;
+    transform-origin: 271.83px 283.45px;
+    animation: bloom 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+  }
+  @keyframes bloom {
+    0%   { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rotate-slow {
+    0%   { transform: rotate(var(--rotation-start)); }
+    100% { transform: rotate(calc(var(--rotation-start) + 360deg)); }
+  }
+  @keyframes shimmer {
+    0%   { filter: hue-rotate(0deg); }
+    25%  { filter: hue-rotate(18deg); }
+    75%  { filter: hue-rotate(-18deg); }
+    100% { filter: hue-rotate(0deg); }
+  }
+</style>
+<g class="flower" id="flower">
+    <g class="petal" style="animation-delay:0s">
+      <path d="m275.73,214.21h-7.8c-19.14,0-36.24-13.85-42.77-34.65l-34.34-109.3c-9.76-31.05,9.04-64.88,37.58-66.21.6-.03,1.21-.04,1.82-.04h83.23c.61,0,1.22.01,1.82.04,28.54,1.34,47.33,35.17,37.58,66.21l-34.34,109.3c-6.54,20.8-23.63,34.65-42.77,34.65Z"
+            fill="url(#p0-fill)" stroke="url(#p0-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+    <g class="petal" style="animation-delay:0.15s">
+      <path d="m333.8,252.18l-3.9-6.76c-9.57-16.58-6.12-38.31,8.62-54.37l77.48-84.39c22.01-23.97,60.7-24.61,76.13-.56.33.51.64,1.03.95,1.56l41.62,72.08c.3.53.6,1.06.87,1.6,13.11,25.39-6.79,58.58-38.55,65.65l-111.83,24.91c-21.29,4.74-41.83-3.14-51.4-19.72Z"
+            fill="url(#p1-fill)" stroke="url(#p1-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+    <g class="petal" style="animation-delay:0.3s">
+      <path d="m329.9,321.48l3.9-6.76c9.57-16.58,30.11-24.46,51.4-19.72l111.83,24.91c31.77,7.08,51.67,40.26,38.55,65.65-.28.54-.57,1.07-.87,1.6l-41.62,72.08c-.3.53-.62,1.05-.95,1.56-15.43,24.05-54.12,23.41-76.13-.56l-77.48-84.39c-14.75-16.06-18.2-37.79-8.62-54.37Z"
+            fill="url(#p2-fill)" stroke="url(#p2-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+    <g class="petal" style="animation-delay:0.45s">
+      <path d="m267.93,352.81h7.8c19.14,0,36.24,13.85,42.77,34.65l34.34,109.3c9.76,31.05-9.04,64.88-37.58,66.21-.6.03-1.21.04-1.82.04h-83.23c-.61,0-1.22-.01-1.82-.04-28.54-1.34-47.33-35.17-37.58-66.21l34.34-109.3c6.54-20.8,23.63-34.65,42.77-34.65Z"
+            fill="url(#p3-fill)" stroke="url(#p3-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+    <g class="petal" style="animation-delay:0.6s">
+      <path d="m209.87,314.78l3.9,6.76c9.57,16.58,6.12,38.31-8.62,54.37l-77.48,84.39c-22.01,23.97-60.7,24.61-76.13.56-.33-.51-.64-1.03-.95-1.56l-41.62-72.08c-.3-.53-.6-1.06-.87-1.6-13.11-25.39,6.79-58.58,38.55-65.65l111.83-24.91c21.29-4.74,41.83,3.14,51.4,19.72Z"
+            fill="url(#p4-fill)" stroke="url(#p4-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+    <g class="petal" style="animation-delay:0.75s">
+      <path d="m213.77,245.43l-3.9,6.76c-9.57,16.58-30.11,24.46-51.4,19.72l-111.83-24.91c-31.77-7.08-51.67-40.26-38.55-65.65.28-.54.57-1.07.87-1.6l41.62-72.08c.3-.53.62-1.05.95-1.56,15.43-24.05,54.12-23.41,76.13.56l77.48,84.39c14.75,16.06,18.2,37.79,8.62,54.37Z"
+            fill="url(#p5-fill)" stroke="url(#p5-stroke)"
+            stroke-width="8" stroke-miterlimit="10"/>
+    </g>
+</g>
+<script type="text/javascript">
+<![CDATA[
+  (function() {
+    var randomAngle = Math.floor(Math.random() * 360);
+    var flower = document.getElementById('flower');
+    flower.style.setProperty('--rotation-start', randomAngle + 'deg');
+  })();
+]]>
+</script>
+</svg>
