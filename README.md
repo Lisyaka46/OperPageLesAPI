@@ -1,19 +1,21 @@
-# OperPageLes ![Логотип](https://cdn.jsdelivr.net/gh/lisyaka46/OperPageLesAPI@master/Resources/GitHub/Flower.svg) API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)
-[![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel) <br>
-<br> _Я перепишу как-нибудь описание проекта..._ <br><br>
-Библиотека предоставляющая связь между программой/системой OperPageLes и вашим проектом.<br>
-В библиотеке реализованы объекты интерфейса, которые используются в OPL.<br>
-___Их также можно добавить в ваш проект для единого интерфейса.___<br><br>
-API предоставляет доступ к таким функциям как:<br>
-+ **Обработка форматированного текста BIU.**
-> _Который разработан и используется внутри OPL_
-+ **Управление JSON структурами**
-> _Обработка данных файлов настроек или ярлыков в OPL_
-+ **Реализация и компиляция собственных страничных приложений**
-> _Функция которая позволяет добавлять собственные страничные приложения для OPL_<br>
+# OperPageLes ![Логотип](https://cdn.jsdelivr.net/gh/lisyaka46/OperPageLesAPI@master/Resources/GitHub/Flower.svg) API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)  
+[![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)  
+<br> _Я перепишу как-нибудь описание проекта..._  
+  
+Библиотека предоставляющая связь между программой/системой OperPageLes и вашим проектом.  
+В библиотеке реализованы объекты интерфейса, которые используются в OPL.  
+___Их также можно добавить в ваш проект для единого интерфейса.___  
+  
+API предоставляет доступ к таким функциям как:  
++ **Обработка форматированного текста BIU.**  
+> _Который разработан и используется внутри OPL_  
++ **Управление JSON структурами**  
+> _Обработка данных файлов настроек или ярлыков в OPL_  
++ **Реализация и компиляция собственных страничных приложений**  
+> _Функция которая позволяет добавлять собственные страничные приложения для OPL_  
 
 ## Как используется анимирование в OPL
-(АНИМИРОВАНИЕ ПЕРЕНЕСЕНО В БИБЛИОТЕКУ [IEL](https://github.com/Lisyaka46/IEL))<br>
+(АНИМИРОВАНИЕ ПЕРЕНЕСЕНО В БИБЛИОТЕКУ [IEL](https://github.com/Lisyaka46/IEL))  
 ~~Анимирование любого объекта интерфейса исполняется через его внутреннее свойство менеджера анимаций `MenegerAnimation`.<br>
 Обработка анимирования происходит через статичную функцию класса `AnimateTakingZeroTo`/`AnimateTakingZeroFromTo` где передаётся сам менеджер, анимируемый элемент, его свойство, начальное и конечное/только конечное значения, время в структуре `TimeSpan`<br>
 Есть возможность получить клон элемента анимации **WPF** через сам объект менеджера анимаций. Функция `GetCloneAnimationElementFromType` принимает входной тип который хранится и обрабатывается в менеджере: `DoubleAnimation`, `ThicknessAnimation` и т.п.
