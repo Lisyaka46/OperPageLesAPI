@@ -1,4 +1,5 @@
-# OperPageLes ![Логотип](https://cdn.jsdelivr.net/gh/lisyaka46/OperPageLesAPI@master/Resources/GitHub/Flower.svg) API [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)  
+# OperPageLes ![Логотип](https://cdn.jsdelivr.net/gh/lisyaka46/OperPageLesAPI@master/Resources/GitHub/Flower.svg) API  
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![NuGet Version](https://img.shields.io/nuget/v/OPLAPI.svg?style=flat&label=NuGet)](https://www.nuget.org/packages/OPLAPI/)  
 [![Подписаться на канал](https://img.shields.io/badge/Telegram-Lisyaka46_channel-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/LibraryesLisyakaChannel)  
 <br> _Я перепишу как-нибудь описание проекта..._  
   
