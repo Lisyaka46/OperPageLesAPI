@@ -12,7 +12,7 @@
 	
 	<PackageId>OPLAPI</PackageId>
 	<Title>OperPageLesAPI</Title>
-	<Version>1.1.1</Version>
+	<Version>1.1.2</Version>
 	<Authors>Lisyaka46</Authors>
 	<Description>API для взаимодействия с системой страничных приложений</Description>
 	<PackageIcon>Icon64.png</PackageIcon>
