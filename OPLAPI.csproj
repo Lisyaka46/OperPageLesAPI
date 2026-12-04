@@ -41,12 +41,9 @@
 	  <Resource Include="Resources/Icon64.png" Pack="true" PackagePath="\" />
 	  <Resource Include="Resources/GitHub/Flower.svg" Pack="true" PackagePath="\" />
 	  <None Include="README.md" Pack="true" PackagePath="\" />
+	  <PackageReference Include="IEL" Version="1.1.2" />
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-  </ItemGroup>
-
-  <ItemGroup>
-	  <ProjectReference Include="..\..\IEL\LibraryIEL\LibraryIEL.csproj" />
-	  <ProjectReference Include="..\..\Interpreter\StarInterpreter\StarInterpreter.csproj" />
+	  <PackageReference Include="StarInterpreter" Version="1.0.1" />
   </ItemGroup>
 
   <ItemGroup>
