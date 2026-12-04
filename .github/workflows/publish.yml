@@ -26,7 +26,7 @@ jobs:
       run: dotnet restore
 
     - name: Build and Pack
-      run: dotnet pack --configuration Release --no-restore
+      run: dotnet pack --configuration Release
 
     # Получение временного ключа NuGet (Trusted Publishing)
     - name: NuGet login (OIDC → temp API key)
