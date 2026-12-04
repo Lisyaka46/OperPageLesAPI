@@ -25,8 +25,14 @@ jobs:
     - name: Restore dependencies
       run: dotnet restore
 
-    - name: Build and Pack
-      run: dotnet pack --configuration Release --no-restore
+    - name: Clean
+      run: dotnet clean OPLAPI.csproj --configuration Release
+
+    - name: Build
+      run: dotnet build OPLAPI.csproj --configuration Release -p:EnableWindowsTargeting=true
+    
+    - name: Pack
+      run: dotnet pack OPLAPI.csproj --configuration Release --no-build
 
     # Получение временного ключа NuGet (Trusted Publishing)
     - name: NuGet login (OIDC → temp API key)
