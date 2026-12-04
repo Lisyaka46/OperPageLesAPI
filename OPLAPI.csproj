@@ -11,8 +11,8 @@
 	<PackageId>OPLAPI</PackageId>
 	<Title>OperPageLesAPI</Title>
 	<Version>1.1.1</Version>
-	<Description>API для взаимодействия с системой OperPageLes</Description>
-	<PackageIcon>API.png</PackageIcon>
+	<Description>API для взаимодействия с системой страничных приложений</Description>
+	<PackageIcon>Icon64.png</PackageIcon>
 	<PackageTags>WPF;OPL;Library;API</PackageTags>
 	  
 	<!-- Атрибуты автора и компании -->
@@ -33,24 +33,20 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="API.png" />
+    <None Remove="Resources\GitHub\Flower.svg" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	  <Resource Include="Resources/Icon35.png" Pack="true" PackagePath="\" />
+	  <Resource Include="Resources/Icon64.png" Pack="true" PackagePath="\" />
+	  <Resource Include="Resources/GitHub/Flower.svg" Pack="true" PackagePath="\" />
+	  <None Include="README.md" Pack="true" PackagePath="\" />
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>
 	  <ProjectReference Include="..\..\IEL\LibraryIEL\LibraryIEL.csproj" />
 	  <ProjectReference Include="..\..\Interpreter\StarInterpreter\StarInterpreter.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="API.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  <Pack>true</Pack>
-	  <PackagePath>\</PackagePath>
-    </Resource>
   </ItemGroup>
 
   <ItemGroup>

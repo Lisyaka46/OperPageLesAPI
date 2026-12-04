@@ -1,12 +1,11 @@
-﻿using InterpreterCommand.Interfaices;
-using System.Windows;
+﻿using System.Windows;
 
 namespace OPLAPI.OIEL.UserElementsControl.Interfaces
 {
     /// <summary>
     /// Интерфейс объекта визуализации вывода команды в системе
     /// </summary>
-    public interface ICommandViewer : InterpreterCommand.Interfaices.ICommandViewer
+    public interface ICommandViewer : StarInterpreter.Interfaices.ICommandViewer
     {
         /// <summary>
         /// Добавить новый <b>форматированный</b> текст

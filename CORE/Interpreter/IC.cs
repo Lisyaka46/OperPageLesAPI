@@ -1,12 +1,7 @@
-﻿using Interpreter.Commands;
-using Interpreter.Commands.Base;
-using Interpreter.Enums;
-using Interpreter.Interfaices;
-using Interpreter.Interpreters;
-using InterpreterCommand.Classes;
-using InterpreterCommand.Interfaices;
-using System.CodeDom.Compiler;
-using System.Windows.Input;
+﻿using StarInterpreter.Commands;
+using StarInterpreter.Interfaices;
+using StarInterpreter.Interpreters;
+using StarInterpreter.Interpreters.Base;
 
 namespace OPLAPI.CORE.Interpreter
 {
