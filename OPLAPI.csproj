@@ -9,42 +9,37 @@
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<PlatformTarget>x64</PlatformTarget>
+	
 	<PackageId>OPLAPI</PackageId>
 	<Title>OperPageLesAPI</Title>
 	<Version>1.1.1</Version>
+	<Authors>Lisyaka46</Authors>
 	<Description>API для взаимодействия с системой страничных приложений</Description>
 	<PackageIcon>Icon64.png</PackageIcon>
-	<PackageTags>WPF;OPL;Library;API</PackageTags>
-	  
-	<!-- Атрибуты автора и компании -->
-	<Authors>Lisyaka46</Authors>
-	<!--<Company>Lisyaka46</Company>-->
 	<Copyright>Copyright (c) 2026 Lisyaka46</Copyright>
-	  
-	<!-- Ссылка на репозиторий (чтобы GitHub связался с пакетом) -->
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<PackageTags>WPF;OPL;Library;API</PackageTags>
 	<RepositoryUrl>https://github.com/Lisyaka46/OperPageLesAPI</RepositoryUrl>
 	<RepositoryType>git</RepositoryType>
+	  
   </PropertyGroup>
+
+  <ItemGroup>
+	  <Resource Include="Resources/Icon35.png" Pack="true" PackagePath="\" />
+	  <Resource Include="Resources/Icon64.png" Pack="true" PackagePath="\" />
+	  <Resource Include="Resources/GitHub/Flower.svg" Pack="true" PackagePath="\" />
+      <None Remove="Resources\GitHub\Flower.svg" />
+	  <None Include="README.md" Pack="true" PackagePath="\" />
+	  <PackageReference Include="IEL" Version="1.1.2" />
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	  <PackageReference Include="StarInterpreter" Version="1.0.1" />
+  </ItemGroup>
 
   <ItemGroup>
     <Compile Remove="VSIX\**" />
     <EmbeddedResource Remove="VSIX\**" />
     <None Remove="VSIX\**" />
     <Page Remove="VSIX\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Remove="Resources\GitHub\Flower.svg" />
-  </ItemGroup>
-
-  <ItemGroup>
-	  <Resource Include="Resources/Icon35.png" Pack="true" PackagePath="\" />
-	  <Resource Include="Resources/Icon64.png" Pack="true" PackagePath="\" />
-	  <Resource Include="Resources/GitHub/Flower.svg" Pack="true" PackagePath="\" />
-	  <None Include="README.md" Pack="true" PackagePath="\" />
-	  <PackageReference Include="IEL" Version="1.1.2" />
-	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-	  <PackageReference Include="StarInterpreter" Version="1.0.1" />
   </ItemGroup>
 
   <ItemGroup>
