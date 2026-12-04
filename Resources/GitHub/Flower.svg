@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 106 106">
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 36.38 37.8">
 <defs>
-    <linearGradient id="p0-fill" x1="42.48" y1="4.68" x2="64.14" y2="34.66" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p0-fill" x1="14.09" y1="1.75" x2="21.16" y2="11.54" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#931417"/>
         <stop offset="0.21" stop-color="#971518"/>
         <stop offset="0.43" stop-color="#a41a1a"/>
@@ -8,7 +8,7 @@
         <stop offset="0.91" stop-color="#d82d26"/>
         <stop offset="1" stop-color="#e6332a"/>
     </linearGradient>
-    <linearGradient id="p0-stroke" x1="34.12" y1="20.32" x2="66.79" y2="20.32" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p0-stroke" x1="11.14" y1="6.85" x2="22.25" y2="6.85" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#d82b28"/>
         <stop offset="0.23" stop-color="#d32927"/>
         <stop offset="0.47" stop-color="#c72624"/>
@@ -16,13 +16,13 @@
         <stop offset="0.93" stop-color="#971a1a"/>
         <stop offset="0.96" stop-color="#94191a"/>
     </linearGradient>
-    <linearGradient id="p1-fill" x1="75.14" y1="45.47" x2="99.95" y2="14.29" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p1-fill" x1="24.75" y1="15.07" x2="32.85" y2="4.89" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#b17f4a"/>
         <stop offset="0.18" stop-color="#a07448"/>
         <stop offset="0.55" stop-color="#755943"/>
         <stop offset="0.69" stop-color="#634e42"/>
     </linearGradient>
-    <linearGradient id="p1-stroke" x1="59.37" y1="33.6" x2="100.91" y2="33.6" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p1-stroke" x1="19.38" y1="11.19" x2="33.38" y2="11.19" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#634f42"/>
         <stop offset="0.22" stop-color="#675142"/>
         <stop offset="0.44" stop-color="#735843"/>
@@ -30,12 +30,12 @@
         <stop offset="0.88" stop-color="#a37648"/>
         <stop offset="0.96" stop-color="#b07e4a"/>
     </linearGradient>
-    <linearGradient id="p2-fill" x1="102.69" y1="67.18" x2="68.33" y2="73.11" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p2-fill" x1="33.74" y1="22.15" x2="22.52" y2="24.09" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#e6007e"/>
         <stop offset="0.39" stop-color="#e42a79"/>
         <stop offset="0.93" stop-color="#e36174"/>
     </linearGradient>
-    <linearGradient id="p2-stroke" x1="59.37" y1="71.62" x2="100.91" y2="71.62" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p2-stroke" x1="19.38" y1="23.6" x2="33.38" y2="23.6" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#e5167e"/>
         <stop offset="0.22" stop-color="#e41a7d"/>
         <stop offset="0.44" stop-color="#e4267b"/>
@@ -43,13 +43,13 @@
         <stop offset="0.88" stop-color="#e15675"/>
         <stop offset="0.96" stop-color="#e16274"/>
     </linearGradient>
-    <linearGradient id="p3-fill" x1="60.92" y1="109.03" x2="37.65" y2="68.27" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p3-fill" x1="20.11" y1="35.81" x2="12.51" y2="22.51" gradientUnits="userSpaceOnUse">
         <stop offset="0.07" stop-color="#662483"/>
         <stop offset="0.33" stop-color="#66479a"/>
         <stop offset="0.66" stop-color="#676db2"/>
         <stop offset="0.83" stop-color="#687cbc"/>
     </linearGradient>
-    <linearGradient id="p3-stroke" x1="34.12" y1="84.92" x2="66.79" y2="84.92" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p3-stroke" x1="11.14" y1="27.94" x2="22.25" y2="27.94" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#66328a"/>
         <stop offset="0.18" stop-color="#66368c"/>
         <stop offset="0.36" stop-color="#664294"/>
@@ -57,7 +57,7 @@
         <stop offset="0.73" stop-color="#6772b5"/>
         <stop offset="0.78" stop-color="#687cbc"/>
     </linearGradient>
-    <linearGradient id="p4-fill" x1="0.85" y1="71.63" x2="40.7" y2="71.63" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p4-fill" x1="0.5" y1="23.6" x2="13.51" y2="23.6" gradientUnits="userSpaceOnUse">
         <stop offset="0.1" stop-color="#f9b233"/>
         <stop offset="0.25" stop-color="#f8c04f"/>
         <stop offset="0.47" stop-color="#f7d375"/>
@@ -65,7 +65,7 @@
         <stop offset="0.86" stop-color="#f6e9a1"/>
         <stop offset="1" stop-color="#f6eca7"/>
     </linearGradient>
-    <linearGradient id="p4-stroke" x1="0" y1="71.63" x2="41.55" y2="71.63" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p4-stroke" x1="0" y1="23.6" x2="14.01" y2="23.6" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#f5eba6"/>
         <stop offset="0.22" stop-color="#f5e9a3"/>
         <stop offset="0.34" stop-color="#f5e59b"/>
@@ -75,7 +75,7 @@
         <stop offset="0.67" stop-color="#f8ba41"/>
         <stop offset="0.7" stop-color="#f9b333"/>
     </linearGradient>
-    <linearGradient id="p5-fill" x1="14.74" y1="21.56" x2="24.58" y2="50.41" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p5-fill" x1="5.03" y1="7.26" x2="8.25" y2="16.68" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#008d36"/>
         <stop offset="0.18" stop-color="#048e36"/>
         <stop offset="0.38" stop-color="#119339"/>
@@ -83,7 +83,7 @@
         <stop offset="0.79" stop-color="#45a844"/>
         <stop offset="0.96" stop-color="#64b44b"/>
     </linearGradient>
-    <linearGradient id="p5-stroke" x1="0" y1="33.6" x2="41.55" y2="33.6" gradientUnits="userSpaceOnUse">
+    <linearGradient id="p5-stroke" x1="0" y1="11.19" x2="14.01" y2="11.19" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#63b44c"/>
         <stop offset="0.2" stop-color="#65b34b"/>
         <stop offset="0.31" stop-color="#6db34a"/>
@@ -97,12 +97,12 @@
 </defs>
 <style>
   .flower {
-    transform-origin: 50.46px 52.61px;
+    transform-origin: 16.7px 17.4px;
     animation: rotate-slow 25s linear infinite;
   }
   .petal {
     transform-box: view-box;
-    transform-origin: 50.46px 52.61px;
+    transform-origin: 16.7px 17.4px;
     animation:
       bloom 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55) both,
       shimmer 30s linear infinite;
@@ -122,32 +122,32 @@
 </style>
 <g class="flower">
     <g class="petal" style="animation-delay:0s, 2.1s">
-      <path d="m51.18,39.78h-1.45c-3.55,0-6.71-2.57-7.92-6.42l-6.36-20.24c-1.81-5.75,1.67-12.02,6.96-12.26.11,0,.22,0,.34,0h15.42c.11,0,.23,0,.34,0,5.29.25,8.77,6.51,6.96,12.26l-6.36,20.24c-1.21,3.85-4.38,6.42-7.92,6.42Z"
+      <path d="m16.93,13.21h-.47c-1.16,0-2.19-.84-2.59-2.1l-2.08-6.61c-.59-1.88.55-3.92,2.27-4,.04,0,.07,0,.11,0h5.03s.07,0,.11,0c1.73.08,2.86,2.13,2.27,4l-2.08,6.61c-.4,1.26-1.43,2.1-2.59,2.1Z"
             fill="url(#p0-fill)" stroke="url(#p0-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
     <g class="petal" style="animation-delay:0.15s, 7.1s">
-      <path d="m61.93,46.82l-.72-1.25c-1.77-3.07-1.13-7.1,1.6-10.07l14.35-15.63c4.08-4.44,11.24-4.56,14.1-.1.06.09.12.19.18.29l7.71,13.35c.06.1.11.2.16.3,2.43,4.7-1.26,10.85-7.14,12.16l-20.71,4.61c-3.94.88-7.75-.58-9.52-3.65Z"
+      <path d="m20.44,15.5l-.24-.41c-.58-1-.37-2.32.52-3.29l4.68-5.1c1.33-1.45,3.67-1.49,4.6-.03.02.03.04.06.06.09l2.52,4.36s.04.06.05.1c.79,1.53-.41,3.54-2.33,3.97l-6.76,1.51c-1.29.29-2.53-.19-3.11-1.19Z"
             fill="url(#p1-fill)" stroke="url(#p1-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
     <g class="petal" style="animation-delay:0.3s, 12.1s">
-      <path d="m61.21,59.65l.72-1.25c1.77-3.07,5.58-4.53,9.52-3.65l20.71,4.61c5.88,1.31,9.57,7.46,7.14,12.16-.05.1-.11.2-.16.3l-7.71,13.35c-.06.1-.11.19-.18.29-2.86,4.45-10.02,4.34-14.1-.1l-14.35-15.63c-2.73-2.98-3.37-7-1.6-10.07Z"
+      <path d="m20.2,19.69l.24-.41c.58-1,1.82-1.48,3.11-1.19l6.76,1.51c1.92.43,3.12,2.43,2.33,3.97-.02.03-.03.06-.05.1l-2.52,4.36s-.04.06-.06.09c-.93,1.45-3.27,1.42-4.6-.03l-4.68-5.1c-.89-.97-1.1-2.28-.52-3.29Z"
             fill="url(#p2-fill)" stroke="url(#p2-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
     <g class="petal" style="animation-delay:0.45s, 17.1s">
-      <path d="m49.73,65.45h1.45c3.55,0,6.71,2.57,7.92,6.42l6.36,20.24c1.81,5.75-1.67,12.02-6.96,12.26-.11,0-.22,0-.34,0h-15.42c-.11,0-.23,0-.34,0-5.29-.25-8.77-6.51-6.96-12.26l6.36-20.24c1.21-3.85,4.38-6.42,7.92-6.42Z"
+      <path d="m16.46,21.59h.47c1.16,0,2.19.84,2.59,2.1l2.08,6.61c.59,1.88-.55,3.92-2.27,4-.04,0-.07,0-.11,0h-5.03s-.07,0-.11,0c-1.73-.08-2.86-2.13-2.27-4l2.08-6.61c.4-1.26,1.43-2.1,2.59-2.1Z"
             fill="url(#p3-fill)" stroke="url(#p3-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
     <g class="petal" style="animation-delay:0.6s, 22.1s">
-      <path d="m38.98,58.41l.72,1.25c1.77,3.07,1.13,7.1-1.6,10.07l-14.35,15.63c-4.08,4.44-11.24,4.56-14.1,.1-.06-.09-.12-.19-.18-.29l-7.71-13.35c-.06-.1-.11-.2-.16-.3-2.43-4.7,1.26-10.85,7.14-12.16l20.71-4.61c3.94-.88,7.75.58,9.52,3.65Z"
+      <path d="m12.95,19.29l.24.41c.58,1,.37,2.32-.52,3.29l-4.68,5.1c-1.33,1.45-3.67,1.49-4.6.03-.02-.03-.04-.06-.06-.09l-2.52-4.36s-.04-.06-.05-.1c-.79-1.53.41-3.54,2.33-3.97l6.76-1.51c1.29-.29,2.53.19,3.11,1.19Z"
             fill="url(#p4-fill)" stroke="url(#p4-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
     <g class="petal" style="animation-delay:0.75s, 27.1s">
-      <path d="m39.7,45.57l-.72,1.25c-1.77,3.07-5.58,4.53-9.52,3.65l-20.71-4.61c-5.88-1.31-9.57-7.46-7.14-12.16.05-.1.11-.2.16-.3l7.71-13.35c.06-.1.11-.19.18-.29,2.86-4.45,10.02-4.34,14.1.1l14.35,15.63c2.73,2.98,3.37,7,1.6,10.07Z"
+      <path d="m13.18,15.1l-.24.41c-.58,1-1.82,1.48-3.11,1.19l-6.76-1.51c-1.92-.43-3.12-2.43-2.33-3.97.02-.03.03-.06.05-.1l2.52-4.36s.04-.06.06-.09c.93-1.45,3.27-1.42,4.6.03l4.68,5.1c.89.97,1.1,2.28.52,3.29Z"
             fill="url(#p5-fill)" stroke="url(#p5-stroke)"
             stroke-width="1.7" stroke-miterlimit="10"/>
     </g>
