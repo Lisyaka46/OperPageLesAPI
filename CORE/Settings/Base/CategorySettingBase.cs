@@ -1,8 +1,6 @@
 ﻿using Newtonsoft.Json;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using static OPLAPI.CORE.Settings.Interfaces.IParameterSettingBase;
 
 namespace OPLAPI.CORE.Settings.Base
 {
@@ -10,7 +8,7 @@ namespace OPLAPI.CORE.Settings.Base
     /// Базовый класс категории настроек
     /// </summary>
     [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
-    public abstract class CategorySettingBase : INotifyPropertyChanged
+    public abstract class CategorySettingBase : INotifyPropertyChanged, IDisposable
     {
         /// <summary>
         /// Ключ категории настроек
@@ -104,13 +102,22 @@ namespace OPLAPI.CORE.Settings.Base
         /// <summary>
         /// Инициализировать новую пустую категорию настроек
         /// </summary>
-        protected CategorySettingBase(Type SourceType, string Key)
+        protected CategorySettingBase(Type SourceType, string SourceKey, string SourceName = "string.Empty")
         {
             TypeEnum = SourceType;
-            KeyCategory = Key;
-            _NameCategory = "string.Empty";
+            KeyCategory = SourceKey;
+            _NameCategory = SourceName;
             SourceParameters = [];
             ParameterAppend += HandlerEventAppendParameter;
+        }
+
+        /// <summary>
+        /// Взять объект параметра по его ключу
+        /// </summary>
+        /// <param name="SourceKey">Числовой ключ параметра в категории</param>
+        public ParameterSettingBase this[uint SourceKey]
+        {
+            get => SourceParameters[SourceKey];
         }
 
         /// <summary>
@@ -131,10 +138,12 @@ namespace OPLAPI.CORE.Settings.Base
         }
 
         /// <summary>
-        /// Взять объект параметра по его ключу
+        /// Очистить все данные от этого объекта категории настроек
         /// </summary>
-        /// <param name="Key">Числовой ключ параметра в категории</param>
-        /// <returns></returns>
-        public ParameterSettingBase GetParameter(uint Key) => SourceParameters[Key];
+        public void Dispose()
+        {
+            ParameterAppend -= HandlerEventAppendParameter;
+            GC.SuppressFinalize(this);
+        }
     }
 }

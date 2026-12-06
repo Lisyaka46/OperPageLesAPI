@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OPLAPI.CORE.Themes
+namespace OPLAPI.CORE.Enums
 {
     /// <summary>
     /// Перечисление ключей спектров палитры тем
     /// </summary>
-    internal enum PaletteSpectrumEnum : uint
+    internal enum EnumPaletteSpectrum : uint
     {
         /// <summary>
         /// Красный

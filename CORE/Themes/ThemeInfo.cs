@@ -1,4 +1,4 @@
-﻿namespace IEL.CORE.Themes
+﻿namespace OPLAPI.CORE.Themes
 {
     /// <summary>
     /// Класс информации о палитре

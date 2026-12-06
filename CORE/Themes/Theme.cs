@@ -1,12 +1,10 @@
 ﻿using IEL.CORE.Themes;
-using LibraryIEL.CORE.Themes;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows.Input;
 
 namespace OPLAPI.CORE.Themes
 {

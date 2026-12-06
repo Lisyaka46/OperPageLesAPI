@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.Contracts;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Documents;
 using System.Windows.Media;
@@ -12,7 +9,7 @@ namespace OPLAPI.CORE
     /// <summary>
     /// Обработчик строки форматированного текста
     /// </summary>
-    public partial class BIU
+    public static partial class BIU
     {
         #region ManipulateText
         /// <summary>
@@ -29,7 +26,6 @@ namespace OPLAPI.CORE
         /// <returns>Форматированный текст</returns>
         public static Span FormattedAllTextDetect(string Text)
         {
-            // %//Italic %**Bold**//
             Span Result = new();
             foreach (Match match in RegexFormattedText().Matches(Text))
             {
@@ -49,7 +45,7 @@ namespace OPLAPI.CORE
 
             Text = Text[1..]; // удаление "%"
 
-            // логика цвета
+            // Логика цвета
             SolidColorBrush? BackgroundColor = null;
             if (Text[0] == '#')
             {

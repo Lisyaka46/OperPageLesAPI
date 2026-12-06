@@ -1,12 +1,10 @@
-﻿using Microsoft.Windows.Themes;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
+using OPLAPI.CORE.Enums;
 using OPLAPI.CORE.Language;
-using OPLAPI.CORE.Settings.Interfaces;
 using OPLAPI.CORE.Settings.Parameters;
 using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using static OPLAPI.CORE.Settings.Interfaces.IParameterSettingBase;
 
 namespace OPLAPI.CORE.Settings.Base
 {
@@ -14,14 +12,14 @@ namespace OPLAPI.CORE.Settings.Base
     /// Общий класс объекта караметра настроек
     /// </summary>
     [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
-    public abstract class ParameterSettingBase : IParameterSettingBase, INotifyPropertyChanged
+    public abstract class ParameterSettingBase : INotifyPropertyChanged
     {
         #region Name
         private string _ParameterName;
         /// <summary>
         /// Имя параметра настроек
         /// </summary>
-        public string ParameterName
+        public virtual string ParameterName
         {
             get => _ParameterName;
             protected set
@@ -42,7 +40,7 @@ namespace OPLAPI.CORE.Settings.Base
         /// <summary>
         /// Описание параметра настроек
         /// </summary>
-        public string? ParameterDescription
+        public virtual string? ParameterDescription
         {
             get => _ParameterDescription;
             protected set
@@ -87,6 +85,13 @@ namespace OPLAPI.CORE.Settings.Base
         }
 
         #region PropertyChanged
+        /// <summary>
+        /// Делегат события изменения параметра настроек
+        /// </summary>
+        /// <param name="OldValue">Старое значение параметра</param>
+        /// <param name="NewValue">Новое значение параметра</param>
+        public delegate void ChangeValueHandler<T>(T OldValue, T NewValue);
+
         /// <summary>
         /// Событие изменения значения объекта настроек
         /// </summary>
@@ -148,18 +153,18 @@ namespace OPLAPI.CORE.Settings.Base
         /// </summary>
         /// <param name="StyleConnect">Тип языкового параметра для параметра настроек</param>
         /// <param name="LangValue">Значение для обработки языкового словаря</param>
-        public void ConnectLangParameters(LangParameterValue StyleConnect, object LangValue)
+        public void ConnectLangParameters(EnumLangParameterValue StyleConnect, object LangValue)
         {
             Type TypeEnum = LangValue.GetType();
             if (LangValue == null || !TypeEnum.IsEnum || TypeEnum.GetEnumUnderlyingType() != typeof(ulong))
                 throw new Exception("Невозможно присоеденить данный тип параметра языкового перевода");
             switch (StyleConnect)
             {
-                case LangParameterValue.Name:
+                case EnumLangParameterValue.Name:
                     LangValueName = LangValue;
                     ParameterName = Lang.GetValue(LangValue);
                     break;
-                case LangParameterValue.Description:
+                case EnumLangParameterValue.Description:
                     LangValueDescription = LangValue;
                     ParameterDescription = Lang.GetValue(LangValue);
                     break;

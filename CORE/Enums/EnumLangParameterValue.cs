@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace OPLAPI.CORE.Settings
+﻿namespace OPLAPI.CORE.Enums
 {
     /// <summary>
     /// Перечисление видов языковых строк для параметра настроек
     /// </summary>
-    public enum LangParameterValue
+    public enum EnumLangParameterValue
     {
         /// <summary>
         /// Название параметра настроек
